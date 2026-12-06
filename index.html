@@ -1,16 +1,21 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>VDETAC</title>
+<title>VDETAC - Verificação de Desempenho do Ensaio de Torção</title>
 
 <style>
 
+*{
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
 body{
-    font-family: Arial, sans-serif;
-    background:#f2f5f9;
+    background:#f4f6f9;
     margin:0;
     padding:20px;
 }
@@ -18,86 +23,92 @@ body{
 .container{
     max-width:1000px;
     margin:auto;
-    background:white;
-    padding:30px;
+    background:#fff;
+    padding:25px;
     border-radius:10px;
-    box-shadow:0 0 15px rgba(0,0,0,0.1);
+    box-shadow:0 2px 10px rgba(0,0,0,0.2);
 }
 
 h1{
     text-align:center;
     color:#003366;
-    margin-bottom:5px;
 }
 
-h2{
-    text-align:center;
-    color:#444;
-    font-size:18px;
-    margin-top:0;
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:15px;
 }
 
-.section{
-    margin-top:25px;
-}
-
-.section-title{
-    font-size:18px;
-    font-weight:bold;
-    color:#003366;
-    border-bottom:2px solid #003366;
-    padding-bottom:5px;
-    margin-bottom:15px;
+.campo{
+    display:flex;
+    flex-direction:column;
 }
 
 label{
-    display:block;
-    margin-top:12px;
     font-weight:bold;
+    margin-bottom:5px;
 }
 
 input{
-    width:100%;
     padding:10px;
-    margin-top:5px;
-    box-sizing:border-box;
-    border:1px solid #bbb;
+    border:1px solid #ccc;
     border-radius:5px;
 }
 
-.buttons{
+.botoes{
     margin-top:25px;
     display:flex;
+    flex-wrap:wrap;
     gap:10px;
 }
 
 button{
     flex:1;
-    padding:14px;
+    min-width:180px;
+    padding:12px;
     border:none;
-    color:white;
-    font-size:16px;
+    border-radius:6px;
     cursor:pointer;
-    border-radius:5px;
+    font-size:16px;
+    color:white;
 }
 
-.calcular{
-    background:#0066cc;
+.btn-calcular{
+    background:#007bff;
 }
 
-.limpar{
-    background:#666;
+.btn-limpar{
+    background:#dc3545;
 }
 
-.imprimir{
-    background:#009966;
+.btn-imprimir{
+    background:#28a745;
+}
+
+button:hover{
+    opacity:0.9;
 }
 
 .resultado{
     margin-top:30px;
-    padding:20px;
-    background:#eef5ff;
-    border-radius:8px;
+    display:none;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th, td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+}
+
+th{
+    background:#003366;
+    color:white;
 }
 
 .aprovado{
@@ -110,37 +121,16 @@ button{
     font-weight:bold;
 }
 
-.geral-aprovado{
-    background:#d4edda;
-    color:#155724;
-    padding:15px;
-    font-size:20px;
-    font-weight:bold;
+.rodape{
+    margin-top:20px;
     text-align:center;
-    border-radius:5px;
-}
-
-.geral-reprovado{
-    background:#f8d7da;
-    color:#721c24;
-    padding:15px;
-    font-size:20px;
+    font-size:18px;
     font-weight:bold;
-    text-align:center;
-    border-radius:5px;
 }
 
-.erro{
-    background:#f8d7da;
-    color:#721c24;
-    padding:12px;
-    border-radius:5px;
-    margin-top:15px;
-}
+@media print {
 
-@media print{
-
-    button{
+    .botoes{
         display:none;
     }
 
@@ -151,7 +141,6 @@ button{
     .container{
         box-shadow:none;
     }
-
 }
 
 </style>
@@ -163,285 +152,222 @@ button{
 
 <h1>VDETAC</h1>
 
-<h2>
-Verificação de Desempenho de Ensaio de Torção<br>
-ABNT NBR 15675-1:2022
-</h2>
+<h3 style="text-align:center;">
+Verificação de Desempenho do Ensaio de Torção
+</h3>
 
-<div class="section">
+<div class="grid">
 
-<div class="section-title">Identificação do Ensaio</div>
-
-<label>Relatório de Ensaio</label>
-<input type="text" id="relatorio">
-
-<label>Laboratório</label>
-<input type="text" id="laboratorio">
-
-<label>Código</label>
-<input type="text" id="codigo">
-
-<label>Lote</label>
-<input type="text" id="lote">
-
-<label>Responsável</label>
-<input type="text" id="responsavel">
-
+<div class="campo">
+<label>Diâmetro Externo</label>
+<input type="number" id="diametroExterno" step="0.001">
 </div>
 
-<div class="section">
+<div class="campo">
+<label>Diâmetro Interno</label>
+<input type="number" id="diametroInterno" step="0.001">
+</div>
 
-<div class="section-title">Dados de Entrada</div>
+<div class="campo">
+<label>Passo</label>
+<input type="number" id="passo" step="0.001">
+</div>
 
-<label>Diâmetro Externo (mm)</label>
-<input type="text" id="dExt">
-
-<label>Diâmetro Interno (mm)</label>
-<input type="text" id="dInt">
-
-<label>Passo (mm)</label>
-<input type="text" id="passo">
-
+<div class="campo">
 <label>Número de Filetes Expostos</label>
-<input type="text" id="filetes">
+<input type="number" id="filetes" step="1">
+</div>
 
-<label>Torque Máximo Obtido (Nm)</label>
-<input type="text" id="torqueObtido">
+<div class="campo">
+<label>Torque Máximo Obtido</label>
+<input type="number" id="torqueObtido" step="0.001">
+</div>
 
+<div class="campo">
 <label>Ângulo de Ruptura Obtido (°)</label>
-<input type="text" id="anguloObtido">
+<input type="number" id="anguloObtido" step="0.001">
+</div>
 
 </div>
 
-<div class="buttons">
+<div class="botoes">
 
-<button class="calcular" onclick="calcular()">
-CALCULAR
+<button
+type="button"
+class="btn-calcular"
+onclick="calcular()">
+Calcular
 </button>
 
-<button class="limpar" onclick="limparCampos()">
-LIMPAR
+<button
+type="button"
+class="btn-limpar"
+onclick="limparCampos()">
+Limpar
 </button>
 
-<button class="imprimir" onclick="window.print()">
-IMPRIMIR
+<button
+type="button"
+class="btn-imprimir"
+onclick="window.print()">
+Imprimir
 </button>
 
 </div>
 
-<div id="resultado"></div>
+<div id="resultado" class="resultado">
+
+<h2>Resultado do Ensaio</h2>
+
+<table>
+
+<tr>
+<th>Critério</th>
+<th>Obtido</th>
+<th>Mínimo Aceitável</th>
+<th>Resultado</th>
+</tr>
+
+<tr>
+<td>Torque</td>
+<td id="resTorqueObtido"></td>
+<td id="resTorqueMinimo"></td>
+<td id="resStatusTorque"></td>
+</tr>
+
+<tr>
+<td>Ângulo de Ruptura</td>
+<td id="resAnguloObtido"></td>
+<td id="resAnguloMinimo"></td>
+<td id="resStatusAngulo"></td>
+</tr>
+
+</table>
+
+<div id="resultadoFinal" class="rodape"></div>
+
+</div>
 
 </div>
 
 <script>
 
-function numero(valor){
+function calcularTorqueMinimo(de, di, passo, filetes){
 
-    return parseFloat(
-        valor.replace(",",".")
-    );
+    /*
+    SUBSTITUIR PELA FÓRMULA REAL DO VDETAC
+    */
 
+    return ((de - di) * passo * filetes) * 10;
 }
 
-function limparCampos(){
+function calcularAnguloMinimo(de, di, passo, filetes){
 
-    location.reload();
+    /*
+    SUBSTITUIR PELA FÓRMULA REAL DO VDETAC
+    */
 
+    return filetes * 360;
 }
 
 function calcular(){
 
-    let relatorio =
-        document.getElementById("relatorio").value.trim();
+    let de =
+        parseFloat(document.getElementById("diametroExterno").value);
 
-    let laboratorio =
-        document.getElementById("laboratorio").value.trim();
-
-    let codigo =
-        document.getElementById("codigo").value.trim();
-
-    let lote =
-        document.getElementById("lote").value.trim();
-
-    let responsavel =
-        document.getElementById("responsavel").value.trim();
-
-    let dExt =
-        numero(document.getElementById("dExt").value);
-
-    let dInt =
-        numero(document.getElementById("dInt").value);
+    let di =
+        parseFloat(document.getElementById("diametroInterno").value);
 
     let passo =
-        numero(document.getElementById("passo").value);
+        parseFloat(document.getElementById("passo").value);
 
     let filetes =
-        numero(document.getElementById("filetes").value);
+        parseFloat(document.getElementById("filetes").value);
 
     let torqueObtido =
-        numero(document.getElementById("torqueObtido").value);
+        parseFloat(document.getElementById("torqueObtido").value);
 
     let anguloObtido =
-        numero(document.getElementById("anguloObtido").value);
+        parseFloat(document.getElementById("anguloObtido").value);
 
     if(
-        !relatorio ||
-        !laboratorio ||
-        !codigo ||
-        !lote ||
-        !responsavel
-    ){
-        erro("Preencha todos os campos de identificação.");
-        return;
-    }
-
-    if(
-        isNaN(dExt) ||
-        isNaN(dInt) ||
+        isNaN(de) ||
+        isNaN(di) ||
         isNaN(passo) ||
         isNaN(filetes) ||
         isNaN(torqueObtido) ||
         isNaN(anguloObtido)
     ){
-        erro("Preencha todos os campos numéricos.");
+        alert("Preencha todos os campos.");
         return;
     }
 
-    if(dExt <= 0 || dInt <= 0){
-        erro("Os diâmetros devem ser maiores que zero.");
-        return;
-    }
+    let torqueMinimo =
+        calcularTorqueMinimo(de, di, passo, filetes);
 
-    if(dInt >= dExt){
-        erro("O diâmetro interno deve ser menor que o diâmetro externo.");
-        return;
-    }
+    let anguloMinimo =
+        calcularAnguloMinimo(de, di, passo, filetes);
 
-    if(passo <= 0){
-        erro("O passo deve ser maior que zero.");
-        return;
-    }
+    let aprovadoTorque =
+        torqueObtido >= torqueMinimo;
 
-    if(filetes <= 0){
-        erro("O número de filetes deve ser maior que zero.");
-        return;
-    }
+    let aprovadoAngulo =
+        anguloObtido >= anguloMinimo;
 
-    let R = dExt / dInt;
+    document.getElementById("resTorqueObtido")
+        .innerHTML = torqueObtido.toFixed(2);
 
-    let alpha;
-    let tipoRosca;
+    document.getElementById("resTorqueMinimo")
+        .innerHTML = torqueMinimo.toFixed(2);
 
-    if(R < 1.60){
+    document.getElementById("resAnguloObtido")
+        .innerHTML = anguloObtido.toFixed(2);
 
-        tipoRosca = "RASA";
-        alpha = 62;
+    document.getElementById("resAnguloMinimo")
+        .innerHTML = anguloMinimo.toFixed(2);
 
-    }
-    else if(R < 2){
+    document.getElementById("resStatusTorque").innerHTML =
+        aprovadoTorque
+        ? '<span class="aprovado">APROVADO</span>'
+        : '<span class="reprovado">REPROVADO</span>';
 
-        tipoRosca = "INTERMEDIÁRIA";
-        alpha = 41;
-
-    }
-    else{
-
-        tipoRosca = "PROFUNDA";
-        alpha = 20;
-
-    }
-
-    let torqueAceitacao =
-        0.157 * Math.pow(dInt,3);
-
-    let anguloAceitacao =
-        (alpha * filetes * passo) / dInt;
-
-    let aprovTorque =
-        torqueObtido >= torqueAceitacao;
-
-    let aprovAngulo =
-        anguloObtido >= anguloAceitacao;
+    document.getElementById("resStatusAngulo").innerHTML =
+        aprovadoAngulo
+        ? '<span class="aprovado">APROVADO</span>'
+        : '<span class="reprovado">REPROVADO</span>';
 
     let resultadoGeral =
-        aprovTorque && aprovAngulo;
+        aprovadoTorque && aprovadoAngulo;
 
-    let hoje =
-        new Date().toLocaleString('pt-BR');
-
-    document.getElementById("resultado").innerHTML = `
-
-    <div class="resultado">
-
-    <h2>Resultado do Ensaio</h2>
-
-    <p><b>Data/Hora:</b> ${hoje}</p>
-
-    <p><b>Relatório:</b> ${relatorio}</p>
-
-    <p><b>Laboratório:</b> ${laboratorio}</p>
-
-    <p><b>Código:</b> ${codigo}</p>
-
-    <p><b>Lote:</b> ${lote}</p>
-
-    <p><b>Responsável:</b> ${responsavel}</p>
-
-    <hr>
-
-    <p><b>R:</b> ${R.toFixed(3)}</p>
-
-    <p><b>Tipo de Rosca:</b> ${tipoRosca}</p>
-
-    <p><b>Alpha:</b> ${alpha}</p>
-
-    <hr>
-
-    <p><b>Torque Obtido:</b>
-    ${torqueObtido.toFixed(2)} Nm</p>
-
-    <p><b>Torque de Aceitação:</b>
-    ${torqueAceitacao.toFixed(2)} Nm</p>
-
-    <p>
-    <b>Status Torque:</b>
-    <span class="${aprovTorque ? 'aprovado':'reprovado'}">
-    ${aprovTorque ? 'APROVADO':'REPROVADO'}
-    </span>
-    </p>
-
-    <hr>
-
-    <p><b>Ângulo Obtido:</b>
-    ${anguloObtido.toFixed(2)}°</p>
-
-    <p><b>Ângulo de Aceitação:</b>
-    ${anguloAceitacao.toFixed(2)}°</p>
-
-    <p>
-    <b>Status Ângulo:</b>
-    <span class="${aprovAngulo ? 'aprovado':'reprovado'}">
-    ${aprovAngulo ? 'APROVADO':'REPROVADO'}
-    </span>
-    </p>
-
-    <hr>
-
-    <div class="${
+    document.getElementById("resultadoFinal").innerHTML =
         resultadoGeral
-        ? 'geral-aprovado'
-        : 'geral-reprovado'
-    }">
+        ? '<span class="aprovado">RESULTADO GERAL: APROVADO</span>'
+        : '<span class="reprovado">RESULTADO GERAL: REPROVADO</span>';
 
-    RESULTADO GERAL:
-    ${
-        resultadoGeral
-        ? 'APROVADO'
-        : 'REPROVADO'
-    }
+    document.getElementById("resultado").style.display = "block";
+}
 
-    </div>
+function limparCampos(){
 
-    </div>
+    document.getElementById("diametroExterno").value = "";
+    document.getElementById("diametroInterno").value = "";
+    document.getElementById("passo").value = "";
+    document.getElementById("filetes").value = "";
+    document.getElementById("torqueObtido").value = "";
+    document.getElementById("anguloObtido").value = "";
 
-    `;
+    document.getElementById("resultado").style.display = "none";
+
+    document.getElementById("resTorqueObtido").innerHTML = "";
+    document.getElementById("resTorqueMinimo").innerHTML = "";
+    document.getElementById("resAnguloObtido").innerHTML = "";
+    document.getElementById("resAnguloMinimo").innerHTML = "";
+    document.getElementById("resStatusTorque").innerHTML = "";
+    document.getElementById("resStatusAngulo").innerHTML = "";
+    document.getElementById("resultadoFinal").innerHTML = "";
+}
+
+</script>
+
+</body>
+</html>
