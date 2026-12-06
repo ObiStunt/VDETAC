@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>VDETAC</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:800px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h1{
+    text-align:center;
+    color:#003366;
+}
+
+label{
+    display:block;
+    margin-top:12px;
+    font-weight:bold;
+}
+
+input{
+    width:100%;
+    padding:8px;
+    margin-top:4px;
+    box-sizing:border-box;
+}
+
+button{
+    width:100%;
+    margin-top:20px;
+    padding:12px;
+    background:#0066cc;
+    color:white;
+    border:none;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#004fa3;
+}
+
+.resultado{
+    margin-top:25px;
+    padding:15px;
+    background:#eef5ff;
+    border-radius:8px;
+}
+
+.aprovado{
+    color:green;
+    font-weight:bold;
+}
+
+.reprovado{
+    color:red;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>VDETAC</h1>
+
+<label>Diâmetro Externo (mm)</label>
+<input type="number" id="dExt" step="0.01">
+
+<label>Diâmetro Interno (mm)</label>
+<input type="number" id="dInt" step="0.01">
+
+<label>Passo (mm)</label>
+<input type="number" id="passo" step="0.01">
+
+<label>Número de Filetes Expostos</label>
+<input type="number" id="filetes" step="1">
+
+<label>Torque Máximo Obtido (Nm)</label>
+<input type="number" id="torqueObtido" step="0.01">
+
+<label>Ângulo de Ruptura Obtido (°)</label>
+<input type="number" id="anguloObtido" step="0.01">
+
+<button onclick="calcular()">CALCULAR</button>
+
+<div id="resultado" class="resultado"></div>
+
+</div>
+
+<script>
+function calcular(){
+
+let dExt = parseFloat(document.getElementById('dExt').value);
+let dInt = parseFloat(document.getElementById('dInt').value);
+let passo = parseFloat(document.getElementById('passo').value);
+let filetes = parseFloat(document.getElementById('filetes').value);
+let torqueObtido = parseFloat(document.getElementById('torqueObtido').value);
+let anguloObtido = parseFloat(document.getElementById('anguloObtido').value);
+
+let torqueAceitacao = 0.157 * Math.pow(dInt,3);
+
+let R = dExt / dInt;
+
+let alpha;
+let tipoRosca;
+
+if(R < 1.6){
+    alpha = 62;
+    tipoRosca = "Rasa";
+}
+else if(R < 2){
+    alpha = 41;
+    tipoRosca = "Intermediária";
+}
+else{
+    alpha = 20;
+    tipoRosca = "Profunda";
+}
+
+let anguloAceitacao = (alpha * filetes * passo)/dInt;
+
+let resultadoTorque =
+torqueObtido >= torqueAceitacao
+? '<span class="aprovado">APROVADO</span>'
+: '<span class="reprovado">REPROVADO</span>';
+
+let resultadoAngulo =
+anguloObtido >= anguloAceitacao
+? '<span class="aprovado">APROVADO</span>'
+: '<span class="reprovado">REPROVADO</span>';
+
+document.getElementById('resultado').innerHTML=`
+<h3>Resultados</h3>
+
+<p><b>Tipo de Rosca:</b> ${tipoRosca}</p>
+
+<p><b>Torque de Aceitação:</b>
+${torqueAceitacao.toFixed(2)} Nm</p>
+
+<p><b>Status Torque:</b>
+${resultadoTorque}</p>
+
+<p><b>Ângulo de Aceitação:</b>
+${anguloAceitacao.toFixed(2)}°</p>
+
+<p><b>Status Ângulo:</b>
+${resultadoAngulo}</p>
+`;
+}
+</script>
