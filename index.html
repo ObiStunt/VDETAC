@@ -176,34 +176,6 @@ Verificação de Desempenho do Ensaio de Torção<br>
 ABNT NBR 15675-1:2022
 </h2>
 
-<div class="grid">
-
-<div class="campo">
-<label>Relatório de Ensaio</label>
-<input type="text" id="relatorio">
-</div>
-
-<div class="campo">
-<label>Laboratório</label>
-<input type="text" id="laboratorio">
-</div>
-
-<div class="campo">
-<label>Código</label>
-<input type="text" id="codigo">
-</div>
-
-<div class="campo">
-<label>Lote</label>
-<input type="text" id="lote">
-</div>
-
-<div class="campo">
-<label>Responsável</label>
-<input type="text" id="responsavel">
-</div>
-
-</div>
 
 <br>
 
@@ -238,6 +210,36 @@ ABNT NBR 15675-1:2022
 <label>Ângulo de Ruptura Obtido (°)</label>
 <input type="text" id="anguloObtido">
 </div>
+
+<div class="grid">
+
+<div class="campo">
+<label>Relatório de Ensaio</label>
+<input type="text" id="relatorio">
+</div>
+
+<div class="campo">
+<label>Laboratório</label>
+<input type="text" id="laboratorio">
+</div>
+
+<div class="campo">
+<label>Código do parafuso</label>
+<input type="text" id="codigo">
+</div>
+
+<div class="campo">
+<label>Lote</label>
+<input type="text" id="lote">
+</div>
+
+<div class="campo">
+<label>Responsável pelo Preenchimento</label>
+<input type="text" id="responsavel">
+</div>
+
+</div>
+
 
 </div>
 
@@ -304,7 +306,7 @@ function calcular(){
     let alpha;
     let tipoRosca;
 
-    if(R < 1.60){
+    if(R <= 1.60){
 
         alpha = 62;
         tipoRosca = "RASA";
